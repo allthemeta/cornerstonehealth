@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornerstone Health — Behavioral Health & Recovery · Burien, WA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#2C4A43;        /* deep evergreen-slate — the stone */
+    --slate-deep:#1F352F;
+    --limestone:#EFE9DD;    /* warm light background */
+    --sand:#F7F3EB;         /* lighter surface */
+    --ink:#211F1B;          /* text */
+    --ink-soft:#4A463E;
+    --honey:#C8893B;        /* dawn / hope accent, used sparingly */
+    --honey-deep:#A86E29;
+    --sage:#7A9479;         /* growth, secondary */
+    --line:rgba(33,31,27,.14);
+    --line-light:rgba(247,243,235,.18);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:'Public Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--limestone);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--honey-deep);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--honey)}
+
+  /* ---- crisis strip ---- */
+  .crisis{background:var(--slate-deep);color:var(--sand);font-size:.86rem}
+  .crisis .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding:9px 28px;text-align:center}
+  .crisis strong{color:#fff;font-weight:600}
+  .crisis a{color:var(--honey);font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
+  .crisis a:hover,.crisis a:focus{border-color:var(--honey)}
+
+  /* ---- header ---- */
+  header{position:sticky;top:0;z-index:50;background:rgba(239,233,221,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1140px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark{width:34px;height:34px;flex:none}
+  .brand b{font-family:'Spectral',serif;font-size:1.32rem;font-weight:700;letter-spacing:-.02em;color:var(--slate)}
+  .brand span{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:-2px}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink);opacity:.85}
+  nav a:hover,nav a:focus{opacity:1;color:var(--slate)}
+  .btn{
+    display:inline-block;background:var(--slate);color:var(--sand);text-decoration:none;
+    font-weight:600;font-size:.95rem;padding:11px 22px;border-radius:999px;border:1px solid var(--slate);
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:hover,.btn:focus{background:var(--slate-deep);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--slate);border-color:var(--slate)}
+  .btn.ghost:hover,.btn.ghost:focus{background:var(--slate);color:var(--sand)}
+  .btn.honey{background:var(--honey);border-color:var(--honey);color:#2a1c08}
+  .btn.honey:hover,.btn.honey:focus{background:var(--honey-deep);border-color:var(--honey-deep);color:#fff}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--slate);margin:5px 0;transition:.2s}
+
+  /* ---- hero ---- */
+  .hero{background:var(--slate);color:var(--sand);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(120% 80% at 85% 10%,rgba(200,137,59,.12),transparent 60%),
+    radial-gradient(90% 70% at 5% 95%,rgba(122,148,121,.14),transparent 55%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center;padding:84px 0 92px;position:relative;z-index:1}
+  .hero .eyebrow{color:#E7B877}
+  .hero .eyebrow::before{background:var(--honey)}
+  .hero h1{font-size:clamp(2.5rem,5.2vw,4rem);margin:20px 0 0;color:#fff}
+  .hero h1 em{font-style:italic;color:#E7B877;font-weight:500}
+  .hero p.lead{font-size:1.18rem;color:rgba(247,243,235,.86);margin:22px 0 32px;max-width:34ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-note{margin-top:22px;font-size:.9rem;color:rgba(247,243,235,.7)}
+  .hero-note b{color:#E7B877;font-weight:600}
+
+  /* ---- cornerstone signature ---- */
+  .stone{
+    background:linear-gradient(150deg,#C9C0AE,#A89E89 55%,#8E8470);
+    border-radius:10px;padding:38px 34px;color:#3a342a;
+    box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 8px rgba(0,0,0,.22);
+    position:relative;transform:rotate(-1.2deg);
+  }
+  .stone::before{content:"";position:absolute;inset:9px;border:1.5px solid rgba(58,52,42,.28);border-radius:4px;pointer-events:none}
+  .stone .engr{text-align:center;font-family:'Spectral',serif}
+  .engr .est{font-size:.72rem;letter-spacing:.32em;font-weight:600;text-transform:uppercase;color:#5a5040;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+  .engr .name{font-size:2.05rem;font-weight:700;letter-spacing:.02em;line-height:1.04;margin:12px 0;color:#332d23;
+    text-shadow:0 1px 0 rgba(255,255,255,.45),0 -1px 1px rgba(0,0,0,.25)}
+  .engr .rule{width:54px;height:2px;background:#5a5040;margin:14px auto;opacity:.6}
+  .engr .loc{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:#5a5040;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+
+  /* ---- section base ---- */
+  section{padding:80px 0}
+  .sec-head{max-width:60ch}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:16px 0 0}
+  .sec-head p{font-size:1.1rem;color:var(--ink-soft);margin-top:16px}
+
+  /* foundation divider */
+  .foundation{display:flex;align-items:center;gap:14px;margin:0 auto;max-width:1140px;padding:0 28px}
+  .foundation .ln{flex:1;height:1px;background:var(--line)}
+  .foundation .key{width:14px;height:14px;background:var(--honey);transform:rotate(45deg);flex:none}
+
+  /* ---- who we serve ---- */
+  .serve{background:var(--sand)}
+  .serve-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:42px}
+  .serve-list{list-style:none;display:grid;gap:18px}
+  .serve-list li{display:flex;gap:14px;font-size:1.04rem}
+  .serve-list .dot{width:9px;height:9px;border-radius:50%;background:var(--sage);margin-top:10px;flex:none}
+  .pull{background:var(--slate);color:var(--sand);border-radius:var(--r);padding:38px 34px}
+  .pull h3{color:#fff;font-size:1.5rem;font-style:italic;font-weight:500;line-height:1.3}
+  .pull p{margin-top:16px;color:rgba(247,243,235,.82)}
+
+  /* ---- services ---- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+  .card{background:var(--sand);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(31,53,47,.5)}
+  .card .ic{width:42px;height:42px;border-radius:10px;background:rgba(122,148,121,.16);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .ic svg{width:22px;height:22px;stroke:var(--slate);fill:none;stroke-width:1.7}
+  .card h3{font-size:1.22rem;margin-bottom:9px}
+  .card p{font-size:.97rem;color:var(--ink-soft)}
+
+  /* ---- steps ---- */
+  .steps{background:var(--slate-deep);color:var(--sand)}
+  .steps .eyebrow{color:#E7B877}
+  .steps .sec-head h2{color:#fff}
+  .steps .sec-head p{color:rgba(247,243,235,.8)}
+  .step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;counter-reset:step}
+  .step{position:relative;padding-top:46px}
+  .step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:0;left:0;
+    font-family:'Spectral',serif;font-size:1.6rem;font-weight:700;color:var(--honey)}
+  .step::after{content:"";position:absolute;top:14px;left:46px;right:-12px;height:1px;background:var(--line-light)}
+  .step:last-child::after{display:none}
+  .step h3{color:#fff;font-size:1.2rem;margin-bottom:8px}
+  .step p{font-size:.95rem;color:rgba(247,243,235,.78)}
+
+  /* ---- access ---- */
+  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:42px}
+  .access-card{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:var(--sand)}
+  .access-card h3{font-size:1.3rem;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .tag{font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(44,74,67,.08);color:var(--slate);border:1px solid rgba(44,74,67,.16)}
+
+  /* ---- contact ---- */
+  .contact{background:var(--sand)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;margin-top:42px}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .info-row:last-child{border-bottom:0}
+  .info-row .ic{width:38px;height:38px;border-radius:9px;background:rgba(44,74,67,.08);display:flex;align-items:center;justify-content:center;flex:none}
+  .info-row .ic svg{width:19px;height:19px;stroke:var(--slate);fill:none;stroke-width:1.7}
+  .info-row b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:3px}
+  .info-row a{color:var(--slate);text-decoration:none;font-weight:600;font-size:1.05rem}
+  .info-row a:hover{text-decoration:underline}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .field{margin-bottom:18px}
+  label{display:block;font-size:.86rem;font-weight:600;margin-bottom:7px;color:var(--ink)}
+  input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:1rem;background:var(--sand)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--slate);outline-offset:1px;border-color:transparent}
+  textarea{resize:vertical;min-height:96px}
+  .form-note{font-size:.82rem;color:var(--ink-soft);margin-top:8px}
+
+  /* ---- footer ---- */
+  footer{background:var(--slate-deep);color:rgba(247,243,235,.8);padding:56px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{font-family:'Public Sans';font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#E7B877;margin-bottom:16px;font-weight:700}
+  footer .brand b{color:#fff}
+  footer .brand span{color:rgba(247,243,235,.6)}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer a{color:rgba(247,243,235,.82);text-decoration:none;font-size:.95rem}
+  footer a:hover{color:#fff}
+  .foot-crisis{background:rgba(255,255,255,.05);border:1px solid var(--line-light);border-radius:10px;padding:18px 20px;font-size:.9rem;line-height:1.7}
+  .foot-crisis b{color:#fff}
+  .foot-crisis a{color:#E7B877;font-weight:600}
+  .foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line-light);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.83rem;color:rgba(247,243,235,.6)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---- responsive ---- */
+  @media(max-width:900px){
+    .hero-grid,.serve-grid,.svc-grid,.step-grid,.access-grid,.contact-grid,.foot-grid{grid-template-columns:1fr}
+    .step::after{display:none}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .stone{max-width:360px;margin:0 auto}
+    nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--limestone);
+      border-bottom:1px solid var(--line);padding:18px 28px;gap:18px}
+    nav ul.open{display:flex}
+    nav ul li .btn{display:inline-block}
+    .menu-toggle{display:block}
+    .hero-grid{padding:60px 0 70px}
+  }
+  @media(max-width:560px){
+    .svc-grid{grid-template-columns:1fr}
+    .wrap{padding:0 20px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- crisis -->
+<div class="crisis"><div class="wrap">
+  <span><strong>In crisis?</strong> Call or text <a href="tel:988">988</a> · Suicide &amp; Crisis Lifeline</span>
+  <span>Substance use help: <a href="tel:18006624357">1-800-662-4357</a> (SAMHSA, 24/7)</span>
+</div></div>
+
+<!-- header -->
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Cornerstone Health home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="22" width="36" height="6" rx="1" fill="#2C4A43"/>
+        <rect x="6" y="28" width="28" height="5" rx="1" fill="#2C4A43" opacity=".55"/>
+        <path d="M20 4 L34 18 L6 18 Z" fill="#C8893B"/>
+        <path d="M20 11 L27 18 L13 18 Z" fill="#1F352F"/>
+      </svg>
+      <span class="brand-txt"><b>Cornerstone Health</b><span>Behavioral Health &amp; Recovery</span></span>
+    </a>
+    <nav>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="#serve">Who we serve</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#contact">Get help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Burien · King County, Washington</span>
+        <h1>A solid place to <em>rebuild</em> from.</h1>
+        <p class="lead">Mental health and substance use care under one roof — for adults who've been turned away too many times. You're welcome here.</p>
+        <div class="hero-cta">
+          <a class="btn honey" href="#contact">Get help today</a>
+          <a class="btn ghost" href="#start" style="color:#fff;border-color:rgba(247,243,235,.45)">Refer someone</a>
+        </div>
+        <p class="hero-note"><b>Apple Health (Medicaid) accepted.</b> No insurance? We'll help you sort it out.</p>
+      </div>
+      <div class="reveal">
+        <div class="stone" role="img" aria-label="Cornerstone Health, established 2026, Burien Washington">
+          <div class="engr">
+            <div class="est">Established 2026</div>
+            <div class="name">CORNERSTONE<br>HEALTH</div>
+            <div class="rule"></div>
+            <div class="loc">Burien · WA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foundation" style="margin-top:0"><div class="ln"></div><div class="key"></div><div class="ln"></div></div>
+
+<!-- who we serve -->
+<section class="serve" id="serve">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Who we serve</span>
+      <h2>Care that starts where you are.</h2>
+      <p>Cornerstone Health was built for adults living with mental illness, addiction, or both — including people experiencing homelessness. We treat the whole person, not one diagnosis at a time.</p>
+    </div>
+    <div class="serve-grid">
+      <ul class="serve-list reveal">
+        <li><span class="dot"></span><span><b>Co-occurring care, together.</b> Mental health and substance use treated in one place, by one team — no being bounced between agencies.</span></li>
+        <li><span class="dot"></span><span><b>Medication for opioid use disorder.</b> Buprenorphine (Suboxone) and recovery support, started without a long wait.</span></li>
+        <li><span class="dot"></span><span><b>Connected to housing.</b> We help link you to supportive housing and community resources so care can actually stick.</span></li>
+        <li><span class="dot"></span><span><b>Met with dignity.</b> Peer counselors who've walked this road sit alongside our clinical team.</span></li>
+      </ul>
+      <div class="pull reveal">
+        <h3>“A cornerstone is the first stone set — everything else is built in line with it.”</h3>
+        <p>Recovery needs a foundation: a steady place, a team that stays, and a plan that fits your life. That's what we set first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foundation"><div class="ln"></div><div class="key"></div><div class="ln"></div></div>
+
+<!-- services -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we offer</span>
+      <h2>The supports we build on.</h2>
+      <p>An integrated outpatient program designed to remove the usual barriers to getting and staying in care.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+        <h3>Mental health treatment</h3>
+        <p>Assessment, counseling, and therapy for depression, anxiety, trauma, and serious mental illness.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8c0 4 3 6 7 6M19 8c0 4-3 6-7 6"/></svg></div>
+        <h3>Substance use &amp; recovery</h3>
+        <p>Individual and group counseling for alcohol and drug use, grounded in your goals — not judgment.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h3>Medication management</h3>
+        <p>Psychiatric medications and medication for opioid use disorder, managed by our prescriber.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 11l2 2 4-4"/></svg></div>
+        <h3>Peer support</h3>
+        <p>Certified peer counselors with lived experience who help you navigate care and stay connected.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Housing &amp; community</h3>
+        <p>Case management and connections to supportive housing, benefits, and basic needs.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2"/></svg></div>
+        <h3>Wraparound coordination</h3>
+        <p>One team coordinating your medical, behavioral, and social care so nothing falls through.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- steps -->
+<section class="steps" id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Getting started</span>
+      <h2>Reaching out is the hardest step. We make the rest easier.</h2>
+      <p>Whether you're seeking care for yourself or referring someone you serve, here's what to expect.</p>
+    </div>
+    <div class="step-grid">
+      <div class="step reveal"><h3>Reach out</h3><p>Call, walk in, or send a referral. No long forms to get started.</p></div>
+      <div class="step reveal"><h3>We meet you</h3><p>A welcoming intake to understand your needs, your history, and your goals.</p></div>
+      <div class="step reveal"><h3>Build the plan</h3><p>Together we shape a care plan — counseling, medication, peer and housing support.</p></div>
+      <div class="step reveal"><h3>Stay supported</h3><p>Ongoing care and check-ins. We stay with you as things change.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- access -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Access &amp; insurance</span>
+      <h2>We work to remove the barriers.</h2>
+    </div>
+    <div class="access-grid">
+      <div class="access-card reveal">
+        <h3>Coverage we accept</h3>
+        <p style="color:var(--ink-soft)">Most of our clients are covered by Apple Health. If you're unsure about coverage or have none, our team will help you find out what you qualify for.</p>
+        <div class="tags">
+          <span class="tag">Apple Health (Medicaid)</span>
+          <span class="tag">Managed care plans</span>
+          <span class="tag">Help enrolling</span>
+        </div>
+      </div>
+      <div class="access-card reveal">
+        <h3>For referral partners</h3>
+        <p style="color:var(--ink-soft)">Shelters, outreach teams, hospitals, courts, and FCS care coordinators — we accept referrals and coordinate closely. Reach our team directly to make a warm hand-off.</p>
+        <div class="tags">
+          <span class="tag">Warm hand-offs</span>
+          <span class="tag">Same-week intake</span>
+          <span class="tag">Care coordination</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foundation"><div class="ln"></div><div class="key"></div><div class="ln"></div></div>
+
+<!-- contact -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contact us</span>
+      <h2>Let's lay the first stone.</h2>
+      <p>Call us, or send a note and we'll reach back out. If this is an emergency, call 911 or 988.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div><b>Phone</b><a href="tel:0000000000">(206) 000-0000</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><b>Email</b><a href="mailto:hello@cornerstonehealth.org">hello@cornerstonehealth.org</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <div><b>Location</b><a href="#">Burien, WA 98168</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><b>Hours</b><span style="color:var(--slate);font-weight:600;font-size:1.05rem">Mon–Fri, 8am–5pm</span></div>
+        </div>
+      </div>
+      <form onsubmit="return handleSubmit(event)">
+        <div class="field"><label for="name">Your name</label><input id="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="phone">Best phone or email</label><input id="phone" type="text"></div>
+        <div class="field"><label for="reason">I'm reaching out about</label>
+          <select id="reason">
+            <option>Getting care for myself</option>
+            <option>Getting care for someone else</option>
+            <option>Making a referral (partner agency)</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">How can we help? (optional)</label><textarea id="msg"></textarea></div>
+        <button class="btn honey" type="submit" style="width:100%;cursor:pointer">Send message</button>
+        <p class="form-note">This form isn't monitored 24/7 and isn't for emergencies. In a crisis, call <b>988</b> or <b>911</b>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:16px">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="2" y="22" width="36" height="6" rx="1" fill="#EFE9DD"/>
+            <rect x="6" y="28" width="28" height="5" rx="1" fill="#EFE9DD" opacity=".5"/>
+            <path d="M20 4 L34 18 L6 18 Z" fill="#C8893B"/>
+            <path d="M20 11 L27 18 L13 18 Z" fill="#1F352F"/>
+          </svg>
+          <span class="brand-txt"><b style="font-family:Spectral,serif;font-size:1.3rem">Cornerstone Health</b><span style="font-size:.62rem;letter-spacing:.22em;text-transform:uppercase">Behavioral Health &amp; Recovery</span></span>
+        </a>
+        <p style="font-size:.92rem;max-width:32ch;margin-top:6px">Integrated mental health and substance use care for adults in Burien and South King County.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#serve">Who we serve</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#start">Getting started</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get help now</h4>
+        <div class="foot-crisis">
+          <b>988</b> — Suicide &amp; Crisis Lifeline<br>call or text, 24/7<br><br>
+          <b><a href="tel:18006624357">1-800-662-4357</a></b><br>SAMHSA substance use helpline
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cornerstone Health. All rights reserved.</span>
+      <span>Licensed behavioral health agency · Washington State DOH (pending)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('menu');
+  toggle.addEventListener('click',()=>{const o=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded',false)}));
+
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  function handleSubmit(e){
+    e.preventDefault();
+    alert("Thanks for reaching out. Once your site is connected to email or an EHR intake, this message will be delivered to your team. For now, please call (206) 000-0000.");
+    return false;
+  }
+</script>
+</body>
+</html>
